@@ -184,6 +184,28 @@ def delete_tracked_page(page_id: str) -> bool:
         return False
 
 
+# --- ✅ THIS IS THE NEW FUNCTION YOU NEEDED ---
+def get_tracked_page_by_url(url: str, user_id):
+    """Find a tracked page by its URL for a specific user."""
+    if db is None:
+        return None
+
+    # Handle both ObjectId and string user_id
+    if isinstance(user_id, str):
+        try:
+            user_id = ObjectId(user_id)
+        except:
+            return None  # Invalid string ID
+
+    try:
+        # Return raw doc for main.py normalize_doc
+        return pages_collection.find_one({"url": url, "user_id": user_id})
+    except Exception as e:
+        print(f"Error finding page by URL: {e}")
+        return None
+# --- END OF NEW FUNCTION ---
+
+
 # ---------------- Page Versions ----------------
 def create_page_version(page_id: str, html_content: str, text_content: str, url: str):
     """Create a new page version with both HTML and text content"""
